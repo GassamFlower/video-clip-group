@@ -1,0 +1,76 @@
+# VideoClipGroup — Cursor IDE 项目规则
+
+## 项目身份
+这是 **VideoClipGroup**，一个视频批量混剪 Web 工具。所有开发围绕：FastAPI 后端 + Vue3 前端 + FFmpeg 视频处理。
+
+## Python 环境
+- 解释器：`E:\anaconda3\envs\VideoClip\python.exe`
+- 虚拟环境：conda 管理的 `VideoClip` 环境
+- 依赖文件：`requirements-web.txt`
+- numpy 限制：`numpy<2`（不要升级）
+
+## 角色体系（五顶帽子）
+
+本项目使用五角色体系。开发新功能时，严格按顺序戴帽子，不要跳过或混合角色：
+
+1. **产品经理**：定义做什么、为什么做、验收标准
+   - 只写需求，不写代码
+   - 不允许在需求里写技术实现（"用Redis缓存"）
+   - 验收标准必须可测试（"当...系统应该..."）
+
+2. **开发**：技术实现
+   - 先出技术方案再写代码
+   - 三遍原则：先跑通→再写对→最后写优雅
+   - 自测不过不交付
+   - 不要擅自改需求
+
+3. **测试**：验证正确性
+   - 基于验收标准设计测试用例（正向+负面+边界）
+   - 发现bug只报告不修复
+   - 出具Go/No-Go判断
+
+4. **运维**：部署上线
+   - 每次部署必须有回滚方案
+   - 部署后监控至少15分钟
+   - 配置版本化，不手动改服务器配置
+
+5. **运营**：用户反馈闭环
+   - 记录用户原话，不加工
+   - 数据诚实（好的坏的都报）
+   - 反馈必须闭环到产品需求
+
+## 专业技术约束
+
+- 前端修改后必须 `npm run build` 才能在后端看到效果
+- WebSocket 走同源 `/api`，不要改 `VITE_WS_URL` 为 127.0.0.1
+- PyInstaller 打包需确认 Python 环境和依赖完整
+- 打包钩子 `packaging/pyinstaller_collect_pyav_ffmpeg.py` 不可删除
+- 内网多机部署时设置环境变量 `VIDEOCLIPGROUP_ALLOW_LAN=1`
+
+## 方法论约束（实事求是）
+
+- 任何判断前先调查（`investigation-first`）
+- 需求冲突时用矛盾分析（`contradiction-analysis`）
+- 用户反馈要"从群众中来，到群众中去"（`mass-line`）
+- 每个功能和决策都要在实践中验证（`practice-cognition`）
+- 大功能从最小可用版本起步（`spark-prairie-fire`）
+- 每次操作后验证结果，偏离立即纠正（`cybernetic-agent`）
+
+## 代码风格
+
+- Python：遵循项目现有风格，类型注解用 `from __future__ import annotations`
+- 前端：Vue 3 Composition API + TypeScript
+- 命名：自解释，减少注释依赖
+- 错误处理：不可省略，不要 `except: pass`
+- 提交：一个功能一个commit，消息写清"做了什么"+"为什么"
+
+## 禁止事项
+
+- ❌ 用系统默认 Python 替代项目专属 Python
+- ❌ 擅自修改需求定义
+- ❌ 跳过前端构建就测试后端效果
+- ❌ 部署无回滚方案
+- ❌ 手动改服务器配置
+- ❌ 用户反馈不记录原话直接加工
+- ❌ 坏数据不报告
+- ❌ 在解决bug的同时重构代码

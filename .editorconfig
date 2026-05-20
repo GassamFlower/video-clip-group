@@ -1,0 +1,6 @@
+# Prevent Windows CMD batch breakage (LF-only causes "ho" / "RR" parse errors).
+root = true
+
+[*.bat]
+end_of_line = crlf
+charset = utf-8

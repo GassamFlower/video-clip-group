@@ -1,0 +1,4 @@
+﻿视频文件名,输出文件名,贴片文件名,贴片列表JSON,贴片预设位置,贴片缩放比例,贴片X坐标,贴片Y坐标,贴片开始秒,贴片结束秒,字幕模式,人工字幕优先,强制重做ASR,保存ASR到inputs,ASR模型,识别语言,字幕节奏,字体名称,字体大小,字幕颜色,描边颜色,字幕位置,字幕边距,字幕Y偏移,按文案纠偏ASR,口播文案,贴片避让字幕,贴片避让边距,字幕单条最大字数,字幕最短停留秒
+sample1.mp4,result_sample1.mp4,logo.png,"[{""file"": ""logo.png"", ""preset"": ""top_right"", ""scale"": 0.5, ""x"": ""W-w-18"", ""y"": ""10"", ""start"": 0.0, ""end"": -1.0}, {""file"": ""logo1.png"", ""preset"": ""top_left"", ""scale"": 1.0, ""x"": ""W-w-222"", ""y"": ""10"", ""start"": 0.0, ""end"": -1.0}]",top_right,0.5,W-w-18,10,0,-1,auto,1,0,1,tiny,zh,auto,SimSun,12,FFFF80,000000,bottom,25,0,,,,,,
+sample2.mp4,result_sample2.mp4,,,top_right,1.0,W-w-10,10,0,-1,auto,1,0,1,base,zh,auto,SimHei,9,000040,0,bottom,25,1600,,,,,,
+sample3.mp4,result_sample3.mp4,,,top_right,1.0,W-w-10,10,0,-1,auto,1,0,1,base,zh,auto,SimHei,9,FFFF80,090303,bottom,25,1600,1,,1,12,22,0.8

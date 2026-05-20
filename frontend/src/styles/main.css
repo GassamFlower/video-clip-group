@@ -1,0 +1,79 @@
+/* VideoClipGroup — 全局视觉与 Element Plus 主题微调 */
+
+:root {
+  color-scheme: light;
+  --vcg-bg-base: #e8eef7;
+  --vcg-bg-elevated: #ffffff;
+  --vcg-text: #0f172a;
+  --vcg-text-muted: #64748b;
+  --vcg-border: #e2e8f0;
+  --vcg-radius-sm: 8px;
+  --vcg-radius-md: 12px;
+  --vcg-radius-lg: 16px;
+  --vcg-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --vcg-shadow-md: 0 8px 30px rgba(15, 23, 42, 0.08);
+  --vcg-shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --vcg-header-h: 56px;
+
+  /* 主色：偏靛蓝，与 slate 背景协调 */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5b8def;
+  --el-color-primary-light-5: #7ca3f2;
+  --el-color-primary-light-7: #9db8f7;
+  --el-color-primary-light-8: #aec5f9;
+  --el-color-primary-light-9: #cfd9fc;
+  --el-color-primary-dark-2: #1d4ed8;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family:
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--vcg-text);
+  background: var(--vcg-bg-base);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(37, 99, 235, 0.12), transparent),
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(99, 102, 241, 0.08), transparent);
+  background-attachment: fixed;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.22);
+  color: var(--vcg-text);
+}
+
+/* 卡片：与页面背景区分 */
+.vcg-surface-card {
+  border-radius: var(--vcg-radius-md);
+  border: 1px solid var(--vcg-border);
+  box-shadow: var(--vcg-shadow-card);
+  background: var(--vcg-bg-elevated);
+  overflow: hidden;
+}
+
+.vcg-surface-card.el-card .el-card__body {
+  padding: 16px 18px;
+}
+
+/* 链接色与正文一致区域外的强调 */
+a.el-link {
+  font-weight: 500;
+}

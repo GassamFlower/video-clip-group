@@ -1,0 +1,16 @@
+# Web 服务 + 批处理引擎（FastAPI + task_core / ASR / FFmpeg）。不含桌面 GUI。
+# 安装：pip install -r requirements-web.txt
+-r backend/requirements.txt
+
+ffmpeg-python>=0.2.0
+faster-whisper>=1.1.0
+imageio-ffmpeg>=0.5.0
+
+numpy<2
+setuptools<81
+
+requests>=2.30
+urllib3>=1.26
+charset-normalizer
+idna
+certifi

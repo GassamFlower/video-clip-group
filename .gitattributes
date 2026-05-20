@@ -1,0 +1,2 @@
+# Windows CMD requires CRLF in batch files; LF-only breaks parsing (echo -> ho, etc.)
+*.bat text eol=crlf
